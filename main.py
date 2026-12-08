@@ -51,6 +51,12 @@ def main():
     if not text.strip():
         print("gate failure: entry is blank", file=sys.stderr)
         sys.exit(1)
+    if text != text.strip():
+        print(
+            "gate failure: entry has leading or trailing whitespace",
+            file=sys.stderr,
+        )
+        sys.exit(1)
     if not 1 <= len(text) <= 200:
         print(
             "gate failure: entry is %d characters, gate needs 1-200"
